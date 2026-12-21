@@ -179,6 +179,34 @@ with this line present in the CSV I then added an helper button in HA and added 
 This cause a bs discovery process and a full system reset.
 
 
+## Ariston Nimbus S diagnostics
+
+Copy [nimbus.csv](nimbus.csv) into the configuration directory loaded by
+ebusd alongside `ariston.csv` and reload the configuration. The register
+mappings were obtained on an Ariston Nimbus S 7 kW heat pump using an
+ESP32-C6 eBUS Adapter Shield, ebusd and Home Assistant MQTT. The file
+defines no writes or periodic polls.
+
+Six readings were tested with direct requests. For example, with MQTT
+enabled and the default topic prefix, publish an empty, non-retained
+message to `ebusd/nimbus/water_out_temp/get` and listen on
+`ebusd/nimbus/water_out_temp`. Active requests require a transmit-capable
+setup. Keep the adapter's own master address.
+
+| Service menu | Name | Unit |
+| --- | --- | --- |
+| 13.8.1 | water_out_temp | °C |
+| 13.8.2 | water_return_temp | °C |
+| 13.9.3 | water_flow | l/min |
+| 13.10.1 | compressor_frequency | Hz |
+| 13.10.5 | fan_1_speed | rpm |
+| 13.11.0 | compressor_state | raw |
+
+The other 23 mappings are passive and provisional. They were inferred
+from request order and displayed values on one unit. Open the relevant
+diagnostics page (13.8 through 13.11) on the controller to see updates.
+Updates may stop when you leave the page.
+
 ## Credits
 
 All the working codes are the result of a fantastic job made by some user of the italian forum energeticambiente.it, many thanks Gruppo and friends!
