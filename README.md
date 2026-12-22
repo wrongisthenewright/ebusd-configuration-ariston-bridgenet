@@ -187,10 +187,28 @@ mappings were obtained on an Ariston Nimbus S 7 kW heat pump using an
 ESP32-C6 eBUS Adapter Shield, ebusd and Home Assistant MQTT. The file
 defines no writes or periodic polls.
 
+### Passive operating modes
+
+Listen on these MQTT topics (default prefix). Both messages were observed
+during normal operation on the Nimbus S without opening the diagnostics
+menu. They depend on the controller sending the exact register sequence.
+
+| Topic | Source → destination | Command and register IDs | Example during heating |
+| --- | --- | --- | --- |
+| `ebusd/nimbus_s/em_mode_raw` | 70 → 18 | `2000 c94b d140 4bfd 4cfd` | 2 |
+| `ebusd/nimbus_s/hp_mode_raw` | 70 → 1e | `2000 d140 ca46` | 3 |
+
+The field is named `mode` (e.g. `{"mode":{"value":3}}` with verbose JSON).
+Keep these messages passive. Active multi-reads have been reported to
+trigger bus rediscovery and interrupt heating on some installations
+([discussion](https://github.com/wrongisthenewright/ebusd-configuration-ariston-bridgenet/pull/62)).
+
+### Service menu readings
+
 Six readings were tested with direct requests. For example, with MQTT
 enabled and the default topic prefix, publish an empty, non-retained
-message to `ebusd/nimbus/water_out_temp/get` and listen on
-`ebusd/nimbus/water_out_temp`. Active requests require a transmit-capable
+message to `ebusd/nimbus_s/water_out_temp/get` and listen on
+`ebusd/nimbus_s/water_out_temp`. Active requests require a transmit-capable
 setup. Keep the adapter's own master address.
 
 | Service menu | Name | Unit |
@@ -202,7 +220,7 @@ setup. Keep the adapter's own master address.
 | 13.10.5 | fan_1_speed | rpm |
 | 13.11.0 | compressor_state | raw |
 
-The other 23 mappings are passive and provisional. They were inferred
+The other 23 service menu mappings are passive and provisional. They were inferred
 from request order and displayed values on one unit. Open the relevant
 diagnostics page (13.8 through 13.11) on the controller to see updates.
 Updates may stop when you leave the page.
