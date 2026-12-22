@@ -203,7 +203,7 @@ Keep these messages passive. Active multi-reads have been reported to
 trigger bus rediscovery and interrupt heating on some installations
 ([discussion](https://github.com/wrongisthenewright/ebusd-configuration-ariston-bridgenet/pull/62)).
 
-### Service menu readings
+### Service menu readings for Nimbus Split systems
 
 Six readings were tested with direct requests. For example, with MQTT
 enabled and the default topic prefix, publish an empty, non-retained
@@ -224,6 +224,8 @@ The other 23 service menu mappings are passive and provisional. They were inferr
 from request order and displayed values on one unit. Open the relevant
 diagnostics page (13.8 through 13.11) on the controller to see updates.
 Updates may stop when you leave the page.
+
+Note: Service menu item/numbering are provided as-is, these can vary from system to system based on the device connected (eg. zone system yes/no) or FW versions.
 
 ## Credits
 
