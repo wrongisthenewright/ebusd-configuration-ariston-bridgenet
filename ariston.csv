@@ -523,6 +523,23 @@ g,heatpump,heatpump_other_info1,Heatpump Other Info1,,1e,2000,7910704f7417,,,ign
 
 
 ############################################################################################
+####                          DHW BUFFER RELATED MESSAGES                               ####
+############################################################################################
+
+# Note: I don't have a buffer on my system, I have detected these messages using the diagnostic 
+# menu of the Sensus/Remocon HMI, I have "binded" these codes to the energy manager (0x18) because
+# it seemed appropriate, in my case BOTH the boiler (0x3c) and the energymanager answer to these queries
+
+b,buffer,buffer_status,Buffer Status,,fe,2010,ccf7,,,buffer_status:bufferstatus
+r,buffer,buffer_status,Buffer Status,,18,2000,ccf7,,,ignore_1;buffer_status:bufferstatus
+b,buffer,buffer_temp_high,Buffer Temperature High Probe,,fe,2010,759e,,,temperature
+r,buffer,buffer_temp_high,Buffer Temperature High Probe,,18,2000,759e,,,ignore_1;temperature
+b,buffer,buffer_temp_low,Buffer Temperature Low Probe,,fe,2010,769e,,,temperature
+r,buffer,buffer_temp_low,Buffer Temperature Low Probe,,18,2000,769e,,,ignore_1;temperature
+
+
+
+############################################################################################
 ####                             WIFI GATEWAY RELATED MESSAGES                          ####
 ############################################################################################
 
