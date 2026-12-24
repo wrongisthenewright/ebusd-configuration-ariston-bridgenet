@@ -405,6 +405,13 @@ w,energymgr,dhw_comfort_mode,DHW Comfort Mode,,fe,2020,c028,,,dhw_mode
 r,energymgr,dhw_thermal_cleansing_mode,DHW Thermal Cleansing Function,,18,2000,0b20,,,ignore_1;onoff
 b,energymgr,dhw_thermal_cleansing_mode,DHW Thermal Cleansing Function,,fe,200e,0b20,,,onoff
 w,energymgr,dhw_thermal_cleansing_mode,DHW Thermal Cleansing Function,,fe,2020,0b20,,,onoff
+r,energymgr,dhw_thermal_cleansing_freq,DHW Thermal Cleansing Frequency,,18,2000,712b,,,ignore_1;minutes_2
+b,energymgr,dhw_thermal_cleansing_freq,DHW Thermal Cleansing Frequency,,fe,200e,712b,,,minutes_2
+w,energymgr,dhw_thermal_cleansing_freq,DHW Thermal Cleansing Frequency,,fe,2020,712b,,,minutes_2
+r,energymgr,dhw_thermal_cleansing_duration,DHW Thermal Cleansing Duration,,18,2000,712b,,,ignore_1;minutes_2
+b,energymgr,dhw_thermal_cleansing_duration,DHW Thermal Cleansing Duration,,fe,200e,712b,,,minutes_2
+w,energymgr,dhw_thermal_cleansing_duration,DHW Thermal Cleansing Duration,,fe,2020,712b,,,minutes_2
+
 b,energymgr,dhw_current_target_temp,DHW Current Target Temp,,fe,2010,6147,,,temperature
 
 
