@@ -523,7 +523,7 @@ g,heatpump,heatpump_other_info1,Heatpump Other Info1,,1e,2000,7910704f7417,,,ign
 
 
 ############################################################################################
-####                          DHW BUFFER RELATED MESSAGES                               ####
+####                           BUFFER RELATED MESSAGES                                  ####
 ############################################################################################
 
 # Note: I don't have a buffer on my system, I have detected these messages using the diagnostic 
@@ -536,7 +536,10 @@ b,buffer,buffer_temp_high,Buffer Temperature High Probe,,fe,2010,759e,,,temperat
 r,buffer,buffer_temp_high,Buffer Temperature High Probe,,18,2000,759e,,,ignore_1;temperature
 b,buffer,buffer_temp_low,Buffer Temperature Low Probe,,fe,2010,769e,,,temperature
 r,buffer,buffer_temp_low,Buffer Temperature Low Probe,,18,2000,769e,,,ignore_1;temperature
-
+b,buffer,buffer_current_setpoint,Buffer Current Setpoint,,fe,2010,649f,,,temperature
+r,buffer,buffer_current_setpoint,Buffer Current Setpoint,,18,2000,649f,,,ignore_1;temperature
+r,buffer,buffer_logic,Buffer Logic,,18,2000,d99c,,,ignore_1;buffer_logic
+w,buffer,buffer_logic,Buffer Logic,,fe,2020,d99c,,,buffer_logic
 
 
 ############################################################################################
